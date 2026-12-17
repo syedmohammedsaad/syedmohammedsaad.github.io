@@ -4,11 +4,25 @@ An end-to-end portfolio project exploring digital acquisition, funnel conversion
 
 > **Dataset disclosure:** This repository contains 1,500 synthetic visitor-level records generated for learning. It is not real company, campaign, or customer data. All findings are illustrative.
 
-## Dashboard preview
+## Dashboard visualizations
 
-![Funnel overview](visuals/funnel-overview.svg)
-![Channel performance](visuals/channel-performance.svg)
-![A/B testing comparison](visuals/ab-test.svg)
+These charts are generated from the committed synthetic dataset and are embedded below.
+
+![Observed funnel volumes](visuals/funnel-overview.svg)
+![Observed channel ROAS](visuals/channel-performance.svg)
+![Observed A/B purchase conversion](visuals/ab-test.svg)
+
+## Dataset snapshot (computed from the committed CSV)
+
+- Visitors: **1,500**
+- Clicks: **457** (30.47% CTR)
+- Leads: **112** (24.51% of clicks)
+- Purchases: **33** (29.46% of leads; 2.20% overall)
+- Advertising spend: **3391.51** dataset currency units
+- Recorded revenue: **1985.96** dataset currency units
+- Aggregate ROAS: **0.59x**
+
+Variant A purchase rate: **2.42%**; variant B: **1.96%**; observed difference (B − A): **-0.46 percentage points**. Use the included Python script to calculate the z-test and 95% confidence interval; do not infer statistical significance from the rate difference alone.
 
 ## Business questions
 1. At which funnel stage do visitors drop off?
@@ -47,6 +61,14 @@ Zero-denominator ratios are undefined and should not be interpreted as zero.
 3. Run analysis using: python src/analysis.py
 4. Launch dashboard using: streamlit run app.py
 
+## Dashboard features
+
+- Date, acquisition-channel, device, and experiment-variant filters
+- KPI cards for visitors, clicks, leads, purchases, and ROAS
+- Funnel and daily trend visualizations
+- Channel and campaign efficiency comparisons
+- A/B variant conversion comparison
+
 ## Analytical approach
 
 - Validate row counts, nulls, duplicates, and funnel ordering.
@@ -62,6 +84,10 @@ The experiment section compares click and purchase rates between variants A and 
 ## Tools demonstrated
 
 Python • pandas • NumPy • SciPy • SQL • Streamlit • Data visualization • Conversion analysis • A/B testing • Business storytelling
+
+## Deploy the dashboard
+
+The app is structured for Streamlit Community Cloud. After pushing this repository to GitHub, create a new app at https://share.streamlit.io/ and select this repository, branch `main`, and main file path `projects/marketing-funnel-ab-testing/app.py`. Set the app URL after deployment.
 
 ## Next improvements
 
