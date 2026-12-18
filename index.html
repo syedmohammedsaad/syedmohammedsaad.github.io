@@ -28,6 +28,18 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 @media(max-width:560px){nav{height:auto;min-height:68px;flex-wrap:wrap;padding:14px 0}.menu{display:block}.navlinks{display:none;width:100%;flex-wrap:wrap;gap:14px;padding:8px 0 12px}.navlinks.open{display:flex}.hero h1{font-size:clamp(3.2rem,15vw,5.2rem)}.projects,.skills,.experience-grid,.education-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.certs{grid-template-columns:1fr 1fr}section{padding:64px 0}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 .domain-group{margin:34px 0 48px}.domain-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:16px;padding:20px 22px;background:linear-gradient(120deg,#15213a,#10182a);border:1px solid var(--line);border-radius:16px}.domain-head h3{font-size:1.55rem;letter-spacing:-.045em;margin:8px 0 0}.domain-head p{max-width:520px;color:var(--muted);font-size:.84rem;margin:0}.domain-group .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.domain-group{display:none;margin:28px 0 48px}.domain-group.active{display:block}
+.domain-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.domain-tile{display:flex;flex-direction:column;text-align:left;min-height:190px;padding:24px;background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;color:var(--ink);cursor:pointer;transition:.2s;font:inherit}
+.domain-tile:hover,.domain-tile:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none;background:var(--panel2)}
+.domain-tile .domain-number{font:500 .7rem 'DM Mono',monospace;color:var(--accent);letter-spacing:.12em}
+.domain-tile strong{font-size:1.3rem;letter-spacing:-.04em;margin:14px 0 8px}
+.domain-tile .domain-description{color:var(--muted);font-size:.84rem}
+.domain-tile .domain-open{margin-top:auto;padding-top:18px;color:var(--accent);font-size:.75rem;font-weight:800}
+.domain-detail-nav{margin:8px 0 20px}
+@media(max-width:560px){.domain-directory{grid-template-columns:1fr}.domain-tile{min-height:160px}}
+
 </style>
 </head>
 <body>
@@ -55,6 +67,7 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 <div class="experience-grid"><article class="experience"><div class="date">DATA SCIENCE INTERNSHIP</div><h3>Data Science Intern</h3><p><strong>KodNest Technologies</strong></p><p>Worked on data preparation, validation and analysis using Python, SQL and Excel, and explored data patterns through visual reports and dashboards.</p></article><article class="education"><div class="date">2026 · BACHELOR'S DEGREE</div><h3>B.E. in Computer Science</h3><p><strong>ATME College of Engineering · VTU</strong></p><p>Specialisation: Data Science · CGPA: 8.6 / 10</p></article></div>
 </section>
 <section id="projects"><div class="section-head"><div><div class="eyebrow">04 / PROJECT DOMAINS</div><h2>Explore by domain.</h2></div><p>Browse projects by business area. Each project appears once, with its live demo and source repository links together.</p></div>
+<div class="domain-directory" id="domain-directory" aria-label="Project domains"></div><div class="domain-detail-nav" id="domain-detail-nav" hidden><button class="btn" id="back-to-domains" type="button">← All domains</button></div>
 <div class="domain-group"><div class="domain-head"><div><div class="eyebrow">DOMAIN 01</div><h3>Marketing & Product Analytics</h3></div><p>Customer acquisition, conversion funnels, experimentation, subscription performance and campaign effectiveness.</p></div><div class="projects"><article class="project"><div class="type">Marketing analytics · Experimentation</div><h3>Marketing Funnel & A/B Testing Analytics</h3><p>Interactive analysis of acquisition channels, conversion funnel, campaign ROAS and A/B experiment outcomes using synthetic data, Python, SQL and a filterable dashboard.</p><div class="stack">PYTHON · PANDAS · SCIPY · SQL · STREAMLIT · A/B TESTING</div><div class="links"><a href="https://syedmohammedsaad.github.io/Marketing-Funnel-AB-Testing/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a><a href="https://github.com/syedmohammedsaad/Marketing-Funnel-AB-Testing" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></article>
 <article class="project"><div class="type">Product analytics · Subscription business</div><h3>SaaS Product Analytics & Customer Retention</h3><p>Interactive analysis of subscription plans, estimated recurring revenue, acquisition channels, customer engagement and churn using a clearly labelled synthetic dataset.</p><div class="stack">PYTHON · PANDAS · PLOTLY · STREAMLIT · SQL · POWER BI DAX</div><div class="links"><a href="https://saas-appuct-analytics-danj8gxpdbtrwkpnzzfyvk.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/syedmohammedsaad/SaaS-Product-Analytics" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></article>
 <article class="project"><div class="type">Marketing analytics</div><h3>Marketing Campaign Analytics</h3><p>Studies customer demographics, spending and campaign responses, including feature engineering and response-prediction modelling.</p><div class="stack">PYTHON · SQL · EXCEL · POWER BI · SCIKIT-LEARN</div><div class="links"><a href="https://github.com/syedmohammedsaad/Marketing-Campaign-Analytics">View repository ↗</a></div></article></div></div>
@@ -84,6 +97,36 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 </main>
 <footer class="wrap"><span>© 2026 SYED MOHAMMED SAAD</span><span>DATA · ANALYSIS · BUSINESS IMPACT</span></footer>
 <script>
+
+const domainGroups=[...document.querySelectorAll('#projects .domain-group')];
+const directory=document.getElementById('domain-directory');
+const detailNav=document.getElementById('domain-detail-nav');
+const backButton=document.getElementById('back-to-domains');
+function showDomainDirectory(){
+  domainGroups.forEach(group=>group.classList.remove('active'));
+  directory.hidden=false;detailNav.hidden=true;
+  document.querySelector('#projects .section-head h2').textContent='Explore by domain.';
+}
+domainGroups.forEach((group,index)=>{
+  const heading=group.querySelector('.domain-head h3');
+  const description=group.querySelector('.domain-head p');
+  const tile=document.createElement('button');
+  tile.type='button';tile.className='domain-tile';
+  const count=group.querySelectorAll('.project').length;
+  tile.innerHTML='<span class="domain-number">DOMAIN '+String(index+1).padStart(2,'0')+' · '+count+' PROJECT'+(count===1?'':'S')+'</span><strong></strong><span class="domain-description"></span><span class="domain-open">Explore projects →</span>';
+  tile.querySelector('strong').textContent=heading.textContent;
+  tile.querySelector('.domain-description').textContent=description.textContent;
+  tile.addEventListener('click',()=>{
+    directory.hidden=true;detailNav.hidden=false;
+    domainGroups.forEach(item=>item.classList.toggle('active',item===group));
+    document.querySelector('#projects .section-head h2').textContent=heading.textContent;
+    document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+  });
+  directory.appendChild(tile);
+});
+backButton.addEventListener('click',()=>{showDomainDirectory();document.getElementById('projects').scrollIntoView({behavior:'smooth'});});
+showDomainDirectory();
+
 const menu=document.getElementById('menu');const links=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 </script>
