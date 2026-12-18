@@ -31,6 +31,7 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 
 .domain-group{display:none;margin:28px 0 48px}.domain-group.active{display:block}
 .domain-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.domain-directory[hidden],.domain-detail-nav[hidden]{display:none!important}
 .domain-tile{display:flex;flex-direction:column;text-align:left;min-height:190px;padding:24px;background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;color:var(--ink);cursor:pointer;transition:.2s;font:inherit}
 .domain-tile:hover,.domain-tile:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none;background:var(--panel2)}
 .domain-tile .domain-number{font:500 .7rem 'DM Mono',monospace;color:var(--accent);letter-spacing:.12em}
@@ -119,6 +120,13 @@ function showDomainDirectory(){
   domainGroups.forEach(group=>group.classList.remove('active'));
   directory.hidden=false;detailNav.hidden=true;
   document.querySelector('#projects .section-head h2').textContent='Explore by domain.';
+  if(location.hash.startsWith('#domain-')) history.replaceState({domain:null},'',location.pathname+location.search);
+}
+function showDomain(group){
+  domainGroups.forEach(item=>item.classList.toggle('active',item===group));
+  directory.hidden=true;detailNav.hidden=false;
+  document.querySelector('#projects .section-head h2').textContent=group.querySelector('.domain-head h3').textContent;
+  document.getElementById('projects').scrollIntoView({behavior:'smooth'});
 }
 domainGroups.forEach((group,index)=>{
   const heading=group.querySelector('.domain-head h3');
@@ -130,15 +138,26 @@ domainGroups.forEach((group,index)=>{
   tile.querySelector('strong').textContent=heading.textContent;
   tile.querySelector('.domain-description').textContent=description.textContent;
   tile.addEventListener('click',()=>{
-    directory.hidden=true;detailNav.hidden=false;
-    domainGroups.forEach(item=>item.classList.toggle('active',item===group));
-    document.querySelector('#projects .section-head h2').textContent=heading.textContent;
-    document.getElementById('projects').scrollIntoView({behavior:'smooth'});
+    const slug=heading.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    history.pushState({domain:slug},'', '#domain-'+slug);
+    showDomain(group);
   });
   directory.appendChild(tile);
 });
-backButton.addEventListener('click',()=>{showDomainDirectory();document.getElementById('projects').scrollIntoView({behavior:'smooth'});});
-showDomainDirectory();
+backButton.addEventListener('click',()=>{
+  if(location.hash.startsWith('#domain-')) history.back();
+  else {showDomainDirectory();document.getElementById('projects').scrollIntoView({behavior:'smooth'});}
+});
+function syncDomainRoute(){
+  const slug=location.hash.startsWith('#domain-')?location.hash.slice(8):'';
+  const target=domainGroups.find(group=>{
+    const name=group.querySelector('.domain-head h3').textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return name===slug;
+  });
+  if(target) showDomain(target); else showDomainDirectory();
+}
+window.addEventListener('popstate',syncDomainRoute);
+syncDomainRoute();
 
 const menu=document.getElementById('menu');const links=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
