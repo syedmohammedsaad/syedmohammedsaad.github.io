@@ -123,6 +123,63 @@ html,body{max-width:100%;overflow-x:hidden}img{max-width:100%;height:auto}button
 .domain-head.uae-domain-head p{min-width:0;max-width:58ch;margin:0;font-size:clamp(.9rem,1.15vw,1.05rem);line-height:1.75;overflow-wrap:break-word}
 @media(max-width:780px){.domain-head.uae-domain-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px}.domain-head.uae-domain-head h3{max-width:none;font-size:clamp(1.5rem,6vw,2rem)}.domain-head.uae-domain-head p{font-size:.92rem;line-height:1.7}}
 @media(max-width:560px){.domain-head.uae-domain-head{display:grid;padding:18px;gap:10px}.domain-head.uae-domain-head h3{font-size:1.45rem;line-height:1.15}.domain-head.uae-domain-head p{font-size:.84rem;line-height:1.65;margin:0}}
+
+/* Consistent domain and project layout across the entire portfolio */
+.domain-group>.domain-head{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(22px,4vw,64px);
+  padding:clamp(22px,3.5vw,40px);
+}
+.domain-group>.domain-head>div{min-width:0}
+.domain-group>.domain-head h3{
+  max-width:18ch;
+  font-size:clamp(1.5rem,2.6vw,2.2rem);
+  line-height:1.14;
+  letter-spacing:-.045em;
+  overflow-wrap:break-word;
+}
+.domain-group>.domain-head p{
+  min-width:0;
+  max-width:60ch;
+  margin:0;
+  font-size:clamp(.88rem,1.05vw,1rem);
+  line-height:1.75;
+  overflow-wrap:break-word;
+}
+.domain-group>.projects{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,1.6vw,18px);
+}
+.domain-group .project{min-width:0;height:100%}
+.domain-group .project h3,.domain-group .project p,.domain-group .project .stack{overflow-wrap:anywhere}
+@media(max-width:780px){
+  .domain-group>.domain-head{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    padding:22px;
+  }
+  .domain-group>.domain-head h3{max-width:none;font-size:clamp(1.5rem,5.5vw,2rem)}
+  .domain-group>.domain-head p{max-width:none;font-size:.92rem;line-height:1.7}
+  .domain-group>.projects{grid-template-columns:minmax(0,1fr)}
+  .domain-group .project{min-height:0;padding:20px}
+  .domain-group .project .links{padding-top:18px}
+}
+@media(max-width:560px){
+  .domain-group>.domain-head{display:grid;padding:18px;gap:9px}
+  .domain-group>.domain-head h3{font-size:1.42rem;line-height:1.16}
+  .domain-group>.domain-head p{font-size:.84rem;line-height:1.65;margin:0}
+  .domain-group>.projects{grid-template-columns:minmax(0,1fr);gap:12px}
+  .domain-group .project{min-height:0;padding:17px}
+  .domain-group .project h3{font-size:1.16rem;line-height:1.25;margin:11px 0 8px}
+  .domain-group .project p{font-size:.84rem;line-height:1.65}
+  .domain-group .project .stack{font-size:.63rem;line-height:1.7}
+  .domain-group .project .links{gap:14px;flex-wrap:wrap}
+  .domain-group .project .links a{font-size:.74rem}
+}
+
 </style>
 </head>
 <body>
