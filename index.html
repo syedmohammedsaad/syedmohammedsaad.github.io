@@ -91,7 +91,7 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 .domain-directory[hidden],.domain-detail-nav[hidden]{display:none!important}
 .domain-tile{display:flex;flex-direction:column;text-align:left;min-height:190px;padding:24px;background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;color:var(--ink);cursor:pointer;transition:.2s;font:inherit}
 .domain-tile:hover,.domain-tile:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none;background:var(--panel2)}
-.domain-tile .domain-number{font:500 .7rem 'DM Mono',monospace;color:var(--accent);letter-spacing:.12em}
+
 .domain-tile strong{font-size:1.3rem;letter-spacing:-.04em;margin:14px 0 8px}
 .domain-tile .domain-description{color:var(--muted);font-size:.84rem}
 .domain-tile .domain-open{margin-top:auto;padding-top:18px;color:var(--accent);font-size:.75rem;font-weight:800}
@@ -213,8 +213,7 @@ domainGroups.forEach((group,index)=>{
   const description=group.querySelector('.domain-head p');
   const tile=document.createElement('button');
   tile.type='button';tile.className='domain-tile';
-  const count=group.querySelectorAll('.project').length;
-  tile.innerHTML='<span class="domain-number">'+count+' PROJECT'+(count===1?'':'S')+'</span><strong></strong><span class="domain-description"></span><span class="domain-open">Explore projects →</span>';
+  tile.innerHTML='<strong></strong><span class="domain-description"></span><span class="domain-open">Explore projects →</span>';
   tile.querySelector('strong').textContent=heading.textContent;
   tile.querySelector('.domain-description').textContent=description.textContent;
   tile.addEventListener('click',()=>{
