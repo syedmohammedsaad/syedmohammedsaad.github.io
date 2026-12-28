@@ -26,6 +26,63 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 .contact{display:grid;grid-template-columns:1fr .8fr;gap:30px;align-items:end}.contact h2{font-size:clamp(3rem,7vw,6rem);line-height:.92;letter-spacing:-.08em;margin:12px 0}.contact h2 span{color:var(--accent)}.contact p{color:var(--muted);max-width:500px}.contact-links{display:flex;flex-direction:column}.contact-links a{padding:14px 0;border-bottom:1px solid var(--line);color:#dce8fa}.contact-links a:hover{color:var(--accent)}footer{padding:25px 0;display:flex;justify-content:space-between;gap:15px;color:#8793a8;font: .68rem 'DM Mono',monospace}
 @media(max-width:780px){.domain-head{display:block}.domain-head p{margin-top:10px}.hero{grid-template-columns:1fr;padding:75px 0 60px;gap:28px}.portrait{width:160px;aspect-ratio:1;border-radius:50%;grid-row:1}.about-grid,.contact{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.certs{grid-template-columns:repeat(2,1fr)}.domain-group .projects{grid-template-columns:1fr}.project{min-width:0}.project h3{overflow-wrap:anywhere}.project p,.project .stack{overflow-wrap:anywhere}}
 @media(max-width:560px){nav{height:auto;min-height:68px;flex-wrap:wrap;padding:14px 0}.menu{display:block}.navlinks{display:none;width:100%;flex-wrap:wrap;gap:14px;padding:8px 0 12px}.navlinks.open{display:flex}.hero h1{font-size:clamp(3.2rem,15vw,5.2rem)}.projects,.skills,.experience-grid,.education-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.certs{grid-template-columns:1fr 1fr}section{padding:64px 0}footer{flex-direction:column}.ticker{padding:12px 10px;white-space:normal}.ticker-track{display:flex;width:100%;max-width:100%;animation:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 0;white-space:normal}.ticker-track>span:nth-child(n+13){display:none}.ticker-track .sep{padding:0 8px}}
+@media(max-width:780px){
+  .wrap{width:min(100% - 40px,var(--max))}
+  .hero{grid-template-columns:minmax(0,1fr);padding:58px 0 48px;gap:22px;min-height:0}
+  .hero>div{min-width:0}
+  .portrait{width:132px;aspect-ratio:1;border-radius:50%;grid-row:1}
+  .hero .lead{font-size:1rem;line-height:1.65}
+  .meta{font-size:.66rem;line-height:1.7;max-width:620px;text-transform:none}
+  .section-head{align-items:start}
+  .section-head p{max-width:100%}
+  .about-copy{font-size:1rem;line-height:1.75}
+  .contact{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:560px){
+  html{scroll-padding-top:78px}
+  body{font-size:14px;line-height:1.65;overflow-x:hidden}
+  .wrap{width:calc(100% - 36px)}
+  nav{min-height:64px;padding:10px 0}
+  .brand{font-size:1.1rem}
+  .menu{display:block;min-height:42px;padding:8px 16px;font-size:.85rem}
+  .navlinks{display:none;width:100%;flex-wrap:wrap;gap:8px 18px;padding:10px 0 6px}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:7px 0;font-size:.84rem}
+  .hero{padding:42px 0 38px;gap:18px}
+  .kicker,.eyebrow{font-size:.65rem;letter-spacing:.1em}
+  .hero h1{font-size:clamp(2.7rem,12vw,4rem);line-height:.99;letter-spacing:-.075em;margin:14px 0}
+  .hero .lead{font-size:.96rem;line-height:1.7;margin:0}
+  .hero-actions{gap:9px;margin-top:20px}
+  .btn{padding:11px 13px;font-size:.74rem}
+  .portrait{width:112px}
+  .meta{font-size:.62rem;line-height:1.65;margin-top:17px;letter-spacing:.015em}
+  .ticker{padding:11px 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .ticker::-webkit-scrollbar{display:none}
+  .ticker-track{width:max-content;max-width:none;flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;font-size:.64rem;letter-spacing:.08em;padding:0 18px}
+  .ticker-track .sep{padding:0 10px}
+  section{padding:48px 0}
+  .section-head{display:block;margin-bottom:22px}
+  .section-head h2{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.05;letter-spacing:-.06em}
+  .section-head p{font-size:.9rem;line-height:1.65;margin-top:12px}
+  .about-grid,.contact{grid-template-columns:minmax(0,1fr);gap:16px}
+  .about-copy{font-size:.94rem;line-height:1.75}
+  .skills,.projects,.experience-grid,.education-grid,.certs,.domain-directory{grid-template-columns:minmax(0,1fr);gap:12px}
+  .skill,.project,.experience,.education,.cert,.domain-tile{padding:17px;min-width:0}
+  .chips{gap:7px}
+  .chips span{font-size:.64rem;padding:6px 9px}
+  .project{min-height:0}
+  .project h3{font-size:1.18rem;overflow-wrap:anywhere}
+  .project p,.project .stack{overflow-wrap:anywhere}
+  .domain-group .projects{grid-template-columns:minmax(0,1fr)}
+  .domain-head{padding:17px;display:block}
+  .domain-head h3{font-size:1.25rem}
+  .domain-head p{font-size:.8rem;line-height:1.6;margin-top:8px}
+  .domain-tile{min-height:145px}
+  .contact h2{font-size:clamp(2.8rem,12vw,4.2rem);line-height:.98}
+  .contact p{font-size:.92rem;line-height:1.7}
+  .contact-links a{font-size:.88rem;overflow-wrap:anywhere;padding:13px 0}
+  footer{flex-direction:column;gap:8px;font-size:.62rem}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 .domain-group{margin:34px 0 48px}.domain-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:16px;padding:20px 22px;background:linear-gradient(120deg,#15213a,#10182a);border:1px solid var(--line);border-radius:16px}.domain-head h3{font-size:1.55rem;letter-spacing:-.045em;margin:8px 0 0}.domain-head p{max-width:520px;color:var(--muted);font-size:.84rem;margin:0}.domain-group .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
 
@@ -48,7 +105,7 @@ section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display
 <main>
 <div class="wrap">
 <section class="hero" id="home">
-<div><div class="kicker">Business analysis · Data analytics · Business intelligence</div><h1>Turn insight<br>into <span>action.</span></h1><p class="lead">I'm Syed Mohammed Saad, a 2026 B.E. graduate in Computer Science and Engineering (Data Science), based in India. I bring together analytical thinking, technical skills and business understanding to turn data into clear insights, effective dashboards and practical recommendations. Please explore my projects and experience to learn more about my work.</p><div class="hero-actions"><a class="btn primary" href="#projects">Explore projects ↗</a><a class="btn" href="mailto:syedmohammedsaad2586@gmail.com">Contact me ↗</a><a class="btn" href="https://www.linkedin.com/in/syed-mohammed-saad-datascience/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/syedmohammedsaad" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div class="meta">BASED IN INDIA <b>·</b> OPEN TO OPPORTUNITIES ACROSS INDIA AND INTERNATIONALLY <b>·</b> OPEN TO UAE RELOCATION WITH EMPLOYER-SPONSORED WORK AUTHORISATION</div></div>
+<div><div class="kicker">Business analysis · Data analytics · Business intelligence</div><h1>Turn insight<br>into <span>action.</span></h1><p class="lead">I'm Syed Mohammed Saad, a 2026 B.E. graduate in Computer Science and Engineering (Data Science), based in India. I bring together analytical thinking, technical skills and business understanding to turn data into clear insights, effective dashboards and practical recommendations. Please explore my projects and experience to learn more about my work.</p><div class="hero-actions"><a class="btn primary" href="#projects">Explore projects ↗</a><a class="btn" href="mailto:syedmohammedsaad2586@gmail.com">Contact me ↗</a><a class="btn" href="https://www.linkedin.com/in/syed-mohammed-saad-datascience/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/syedmohammedsaad" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div class="meta">Based in India <b>·</b> Open to opportunities across India and internationally <b>·</b> UAE relocation with employer-sponsored work authorisation</div></div>
 <img class="portrait" src="saad-profile.jpeg" alt="Portrait of Syed Mohammed Saad" loading="eager">
 </section>
 </div>
